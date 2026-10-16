@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────
+#  Hugo PaperMod 站点配置
+#  文档: https://github.com/adityatelange/hugo-PaperMod/wiki
+# ─────────────────────────────────────────────────────────────
+baseURL: "https://example.com/"   # ← 部署前改成你的域名 / GitHub Pages 地址
+title: 我的博客
+copyright: "© [我的博客](/)"
+theme: ["PaperMod"]
+locale: "zh-CN"
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+
+enableRobotsTXT: true
+enableEmoji: true
+enableInlineShortcodes: true
+buildDrafts: false            # 本地预览想显示草稿: hugo server -D
+buildFuture: false
+buildExpired: false
+pygmentsUseClasses: true
+mainsections: ["posts"]
+
+pagination:
+  disableAliases: false
+  pagerSize: 8
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON          # PaperMod 本地搜索 (Fuse.js) 依赖这个
+
+menu:
+  main:
+    - name: 文章
+      url: posts/
+      weight: 1
+    - name: 归档
+      url: archives/
+      weight: 2
+    - name: 标签
+      url: tags/
+      weight: 3
+    - name: 搜索
+      url: search/
+      weight: 4
+    - name: 关于
+      url: about/
+      weight: 5
+
+params:
+  env: production
+  description: "一个使用 Hugo + PaperMod 搭建的博客"
+  author: "Your Name"
+  defaultTheme: auto          # auto | light | dark
+  DateFormat: "2006-01-02"
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowAllPagesInArchive: true
+  ShowPageNums: true
+  ShowToc: true               # 文章目录
+  TocOpen: false
+  comments: false
+
+  # 首页文案 (Home-Info 模式)
+  homeInfoParams:
+    Title: "你好，欢迎 👋"
+    Content: |
+      这里记录我的学习笔记与技术文章。
+      - 支持 **暗色模式**、**本地搜索**、**代码高亮**
+      - 站点由 [Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 驱动
+
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: "https://github.com/"
+    - name: rss
+      title: RSS
+      url: "index.xml"
+
+  editPost:
+    URL: "https://github.com/USERNAME/REPO/tree/main/content"
+    Text: "建议修改"
+    appendFilePath: true
+
+  assets:
+    disableHLJS: true         # 用 Hugo 自带的 Chroma 高亮
+
+  cover:
+    hiddenInList: false
+    hiddenInSingle: false
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    lineNos: false
+    guessSyntax: true
